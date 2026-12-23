@@ -3,6 +3,7 @@
 
 #include <Arduino.h>
 #include <Arduino_GFX_Library.h>
+#include <U8g2lib.h>
 #include <Wire.h>
 #include <time.h>
 #include "config.h"
@@ -176,11 +177,12 @@ inline void setAmoledBrightness(uint8_t percent) {
 
 inline void initDisplayHardware() {
     bus = new Arduino_ESP32QSPI(LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
-    gfx = new Arduino_CO5300(bus, LCD_RESET, 0 /* rotation */, false /* IPS */, LCD_WIDTH, LCD_HEIGHT, 22, 0, 0, 0);
+    gfx = new Arduino_CO5300(bus, LCD_RESET, 0 /* rotation */, LCD_WIDTH, LCD_HEIGHT, 22, 0, 0, 0);
 
     gfx->begin();
-    gfx->setUTF8Print(true);
+    gfx->enableUTF8Print();
     gfx->setFont(u8g2_font_6x12_t_cyrillic);
+
     setAmoledBrightness(sysCfg.brightness);
     gfx->fillScreen(C_BLACK);
 }
