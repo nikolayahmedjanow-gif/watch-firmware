@@ -180,8 +180,6 @@ inline void initDisplayHardware() {
     gfx = new Arduino_CO5300(bus, LCD_RESET, 0 /* rotation */, LCD_WIDTH, LCD_HEIGHT, 22, 0, 0, 0);
 
     gfx->begin();
-    gfx->enableUTF8Print();
-    gfx->setFont(u8g2_font_6x12_t_cyrillic);
 
     setAmoledBrightness(sysCfg.brightness);
     gfx->fillScreen(C_BLACK);
