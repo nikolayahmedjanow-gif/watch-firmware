@@ -173,7 +173,7 @@ inline void initPowerManagement() {
 inline void initImuSensor() {
     if (qmi.begin(Wire, IMU_I2C_ADDR, I2C_SDA_PIN, I2C_SCL_PIN)) {
         qmi.configAccelerometer(SensorQMI8658::ACC_RANGE_4G, SensorQMI8658::ACC_ODR_125Hz);
-		qmi.configGyroscope(SensorQMI8658::GYR_RANGE_512DPS, SensorQMI8658::GYR_ODR_125Hz);
+		qmi.configGyroscope(SensorQMI8658::GYR_RANGE_512DPS, SensorQMI8658::GYR_ODR_112_1Hz);
         qmi.enableAccelerometer();
         qmi.enableGyroscope();
     }
