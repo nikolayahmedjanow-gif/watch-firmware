@@ -1,0 +1,29 @@
+name: Build ESP32-S3 Firmware
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP32 Core and Libraries
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://github.io
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          arduino-cli lib install "GFX Library for Arduino" "XPowersLib" "ArduinoJson" "SensorLib"
+          mkdir -p ~/Arduino/libraries
+          git clone https://github.com ~/Arduino/libraries/ESP32-audioI2S
+      - name: Compile Firmware
+        run: |
+          mkdir -p Watch_AMOLED_206
+          cp *.ino *.h Watch_AMOLED_206/
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:PSRAM=opi,FlashSize=32M,PartitionScheme=app3M_fat9M_16MB,CDCOnBoot=cdc --output-dir build Watch_AMOLED_206
+      - name: Upload Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: Watch_AMOLED_206_bin
+          path: build/*.merged.bin
