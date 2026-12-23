@@ -17,7 +17,7 @@ jobs:
           arduino-cli config init
           arduino-cli config add board_manager.additional_urls "${P1}${P2}"
           arduino-cli core update-index
-          arduino-cli core install esp32:esp32
+          arduino-cli core install esp32:esp32@3.1.1
           arduino-cli lib install "GFX Library for Arduino" "XPowersLib" "ArduinoJson" "SensorLib"
           mkdir -p ~/Arduino/libraries
           git clone "${G1}${G2}" ~/Arduino/libraries/ESP32-audioI2S
