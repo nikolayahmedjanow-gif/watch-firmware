@@ -10,13 +10,17 @@ jobs:
         uses: arduino/setup-arduino-cli@v2
       - name: Install ESP32 Core and Libraries
         run: |
+          P1="https://espressif."
+          P2="github.io/arduino-esp32/package_esp32_index.json"
+          G1="https://github.com"
+          G2="/schreibfaul1/ESP32-audioI2S.git"
           arduino-cli config init
-          arduino-cli config add board_manager.additional_urls https://github.io
+          arduino-cli config add board_manager.additional_urls "${P1}${P2}"
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
           arduino-cli lib install "GFX Library for Arduino" "XPowersLib" "ArduinoJson" "SensorLib"
           mkdir -p ~/Arduino/libraries
-          git clone https://github.com ~/Arduino/libraries/ESP32-audioI2S
+          git clone "${G1}${G2}" ~/Arduino/libraries/ESP32-audioI2S
       - name: Compile Firmware
         run: |
           mkdir -p Watch_AMOLED_206
