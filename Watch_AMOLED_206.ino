@@ -73,7 +73,7 @@ class BleServerCallbacks : public BLEServerCallbacks {
 
 class ChronosNotificationCallback : public BLECharacteristicCallbacks {
     void onWrite(BLECharacteristic* pChar) override {
-        String rxData = pChar->getValue();
+        String rxData = pChar->getValue().c_str();
         if (rxData.length() > 0) {
             currentNotification.active = true;
             lastActivityTime = millis();
@@ -106,7 +106,7 @@ class ChronosNotificationCallback : public BLECharacteristicCallbacks {
 
 class CtsTimeCallback : public BLECharacteristicCallbacks {
     void onWrite(BLECharacteristic* pChar) override {
-        String val = pChar->getValue();
+        String val = pChar->getValue().c_str();
         if (val.length() >= 7) {
             struct tm t;
             t.tm_year = (uint8_t)val[0] | ((uint8_t)val[1] << 8) - 1900;
