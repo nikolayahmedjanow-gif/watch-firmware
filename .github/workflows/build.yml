@@ -20,7 +20,8 @@ jobs:
           arduino-cli core update-index
           arduino-cli core install esp32:esp32@3.1.1
           arduino-cli lib install "GFX Library for Arduino" "XPowersLib" "ArduinoJson" "SensorLib" "U8g2"
-          arduino-cli lib install "ESP32-audioI2S"
+          mkdir -p ~/Arduino/libraries
+          git clone --branch 3.0.12 --depth 1 https://github.com/schreibfaul1/ESP32-audioI2S.git ~/Arduino/libraries/ESP32-audioI2S
 
       - name: Compile Firmware
         run: |
