@@ -157,6 +157,8 @@ inline void initChronosBle() {
 inline void initPowerManagement() {
     Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
     if (pmu.begin(Wire, AXP2101_SLAVE_ADDRESS, I2C_SDA_PIN, I2C_SCL_PIN)) {
+		pmu.setDC1Voltage(3300);
+   	    pmu.enableDC1();
         pmu.setALDO1Voltage(3300); // Питание периферии
         pmu.enableALDO1();
         pmu.setALDO2Voltage(3300); // Питание панели AMOLED
