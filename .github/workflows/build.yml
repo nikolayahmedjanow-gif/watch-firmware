@@ -26,7 +26,7 @@ jobs:
       - name: Compile Firmware
         run: |
          mkdir -p Watch_AMOLED_206 && cp *.ino *.h Watch_AMOLED_206/
-         arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,CPUFreq=240,FlashMode=qio,FlashFreq=80,FlashSize=32M,PartitionScheme=huge_app,PSRAM=opi --output-dir build Watch_AMOLED_206
+         arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,CPUFreq=240,FlashMode=qio,FlashSize=32M,PartitionScheme=huge_app,PSRAM=opi --output-dir build Watch_AMOLED_206
 
 
       - name: Upload Binary
