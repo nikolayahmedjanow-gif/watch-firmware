@@ -223,6 +223,9 @@ inline void setupNetworkConnections() {
 
 // ==================== ТОЧКА ВХОДА SETUP ====================================
 void setup() {
+	Serial.begin(115200);
+    delay(500);
+    Serial.println("START_OK");
     initConfiguration();
     initPowerManagement();
     initDisplayHardware();
