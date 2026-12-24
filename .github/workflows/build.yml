@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p Watch_AMOLED_206
           cp *.ino *.h Watch_AMOLED_206/
-          arduino-cli compile --fqbn esp32:esp32:esp32s3:PSRAM=opi,FlashMode=opi,FlashSize=32M,PartitionScheme=app3M_fat9M_16MB,CDCOnBoot=cdc --output-dir build Watch_AMOLED_206
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:PSRAM=opi,FlashMode=qio,FlashSize=32M,PartitionScheme=app3M_fat9M_16MB,CDCOnBoot=cdc --output-dir build Watch_AMOLED_206
       - name: Upload Binary
         uses: actions/upload-artifact@v4
         with:
