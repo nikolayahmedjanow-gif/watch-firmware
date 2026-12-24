@@ -23,14 +23,14 @@ jobs:
           mkdir -p ~/Arduino/libraries
           git clone --branch 3.0.12 --depth 1 https://github.com/schreibfaul1/ESP32-audioI2S.git ~/Arduino/libraries/ESP32-audioI2S
 
-      - name: Compile Firmware
-        run: |
-         mkdir -p Watch_AMOLED_206 && cp *.ino *.h Watch_AMOLED_206/
-         arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,CPUFreq=240,FlashMode=qio,FlashSize=32M,PartitionScheme=huge_app,PSRAM=opi --output-dir build Watch_AMOLED_206
-
+           - name: Compile Firmware
+          run: |
+          mkdir -p Watch_AMOLED_206 && cp *.ino *.h Watch_AMOLED_206/
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,CPUFreq=240,FlashMode=dio,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=opi --output-dir build Watch_AMOLED_206
 
       - name: Upload Binary
         uses: actions/upload-artifact@v4
         with:
           name: Watch_AMOLED_206_bin
-          path: build/*.merged.bin
+          path: build/*.bin
+
