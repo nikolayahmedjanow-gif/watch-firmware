@@ -230,8 +230,8 @@ void setup() {
     initPowerManagement();
     initDisplayHardware();
     initImuSensor();
-   // initEs8311Codec();
-   // initChronosBle();
+    initEs8311Codec();
+    initChronosBle();
 
     // Выделение буфера аудиозаписи в PSRAM
     pcmRecordBuffer = (uint8_t*)ps_malloc(AUDIO_BUFFER_SIZE);
