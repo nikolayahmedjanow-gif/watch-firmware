@@ -222,16 +222,28 @@ inline void setupNetworkConnections() {
 }
 
 // ==================== ТОЧКА ВХОДА SETUP ====================================
-void setup() {
-	Serial.begin(115200);
-    delay(500);
-    Serial.println("START_OK");
-    initConfiguration();
-    initPowerManagement();
-    initDisplayHardware();
-    initImuSensor();
-    initEs8311Codec();
-    initChronosBle();
+  Serial.begin(115200);
+  delay(500);
+  Serial.println("START_OK");
+
+  initConfiguration();
+  Serial.println("1_CFG_OK");
+
+  initPowerManagement();
+  Serial.println("2_PMU_OK");
+
+  initDisplayHardware();
+  Serial.println("3_DISP_OK");
+
+  initEs8311Codec();
+  Serial.println("4_AUDIO_OK");
+
+  initChronosBle();
+  Serial.println("5_BLE_OK");
+
+  setupNetworkConnections();
+  Serial.println("6_WIFI_OK");
+
 
     // Выделение буфера аудиозаписи в PSRAM
     pcmRecordBuffer = (uint8_t*)ps_malloc(AUDIO_BUFFER_SIZE);
