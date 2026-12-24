@@ -188,6 +188,12 @@ inline void initDisplayHardware() {
   gfx->fillScreen(C_BLACK);
 }
 
+struct TouchPoint {
+  int16_t x;
+  int16_t y;
+  bool touched;
+  TouchGesture gesture;
+};
 
 inline TouchPoint readTouchData() {
     TouchPoint pt = {0, 0, false, GESTURE_NONE};
