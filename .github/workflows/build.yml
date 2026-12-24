@@ -1,4 +1,5 @@
 name: Build ESP32-S3 Firmware
+
 on: [push, workflow_dispatch]
 
 jobs:
@@ -6,24 +7,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Setup Arduino CLI
         uses: arduino/setup-arduino-cli@v2
+
       - name: Install ESP32 Core and Libraries
         run: |
-          P1="https://espressif."
-          P2="github.io/arduino-esp32/package_esp32_index.json"
-          G1="https://github.com"
-          G2="/schreibfaul1/ESP32-audioI2S.git"
+          sudo ln -sf /usr/bin/python3 /usr/bin/python
+          H="https://"
           arduino-cli config init
-          arduino-cli config add board_manager.additional_urls "${P1}${P2}"
+          arduino-cli config add board_manager.additional_urls "${H}espressif.github.io/arduino-esp32/package_esp32_index.json"
           arduino-cli core update-index
           arduino-cli core install esp32:esp32@3.1.1
           arduino-cli lib install "GFX Library for Arduino" "XPowersLib" "ArduinoJson" "SensorLib" "U8g2"
           mkdir -p ~/Arduino/libraries
-          git clone --branch 3.0.12 --depth 1 "${G1}${G2}" ~/Arduino/libraries/ESP32-audioI2S
-            - name: Compile Firmware
-              run: |
-          arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,CPUFreq=240,FlashMode=qio,FlashFreq=80,FlashSize=32M,PartitionScheme=huge_app,PSRAM=opi --output-dir build Watch_AMOLED_206
+          git clone --branch 3.0.12 --depth 1 "${H}https://github.com" ~/Arduino/libraries/ESP32-audioI2S
+
+      - name: Compile Firmware
+        run: |
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,CPUFreq=240,FlashMode=qio,FlashFreq=80,FlashSize=32M,PartitionScheme=huge_app,PSRAM=opi --output-dir build .
 
       - name: Upload Binary
         uses: actions/upload-artifact@v4
