@@ -167,31 +167,27 @@ inline void renderRussianString(int16_t x, int16_t y, const char* str, uint16_t 
 }
 
 // ==================== ИНИЦИАЛИЗАЦИЯ И УПРАВЛЕНИЕ CO5300 ====================
-inline void setAmoledBrightness(uint8_t percent) {
-    if (percent > 100) percent = 100;
-    uint8_t reg_val = (uint8_t)((percent * 255) / 100);
-    // Отправка команды управления яркостью CO5300 через QSPI
-    bus->writeCommand(0x51);
-    bus->write(reg_val);
+inline void setAmoledBrightness(uint8_t pct) {
+  if (!bus) return;
+  uint8_t br = (uint8_t)((constrain(pct, 0, 100) * 255) / 100);
+  bus->beginWrite();
+  bus->writeC8D8(0x51, br);
+  bus->endWrite();
 }
 
 inline void initDisplayHardware() {
-    bus = new Arduino_ESP32QSPI(LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
-    gfx = new Arduino_CO5300(bus, LCD_RESET, 0 /* rotation */, LCD_WIDTH, LCD_HEIGHT, 22, 0, 0, 0);
+  pinMode(TP_RST_PIN, OUTPUT);
+  digitalWrite(TP_RST_PIN, LOW); delay(10);
+  digitalWrite(TP_RST_PIN, HIGH); delay(50);
 
-    gfx->begin();
-
-    setAmoledBrightness(sysCfg.brightness);
-    gfx->fillScreen(C_BLACK);
+  bus = new Arduino_ESP32QSPI(LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
+  gfx = new Arduino_CO5300(bus, LCD_RESET, 0, LCD_WIDTH, LCD_HEIGHT, 22, 0, 0, 0);
+  gfx->begin();
+  Serial.println("DISPLAY_OK");
+  setAmoledBrightness(sysCfg.brightness);
+  gfx->fillScreen(C_BLACK);
 }
 
-// ==================== ОБРАБОТКА ТАЧСКРИНА FT3168 ====================
-struct TouchPoint {
-    int16_t x;
-    int16_t y;
-    bool touched;
-    TouchGesture gesture;
-};
 
 inline TouchPoint readTouchData() {
     TouchPoint pt = {0, 0, false, GESTURE_NONE};
