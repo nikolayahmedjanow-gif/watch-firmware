@@ -19,7 +19,7 @@ jobs:
           arduino-cli config add board_manager.additional_urls "${H}espressif.github.io/arduino-esp32/package_esp32_index.json"
           arduino-cli core update-index
           arduino-cli core install esp32:esp32@2.0.17
-          arduino-cli lib install "GFX Library for Arduino@1.4.7" "XPowersLib" "ArduinoJson" "SensorLib" "U8g2"
+          arduino-cli lib install "GFX Library for Arduino@1.5.0" "XPowersLib" "ArduinoJson" "SensorLib" "U8g2"
           mkdir -p ~/Arduino/libraries
           git clone --branch 3.0.12 --depth 1 https://github.com/schreibfaul1/ESP32-audioI2S.git ~/Arduino/libraries/ESP32-audioI2S
       - name: Compile Firmware
